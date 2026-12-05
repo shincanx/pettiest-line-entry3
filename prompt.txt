@@ -1,0 +1,14 @@
+Kamu builder ENTRY 3 bounty make.fun — BUILD ONLY (jangan bundle, jangan check, jangan submit; parent yang finisher).
+
+BOUNTY: "The Pettiest Line a Program Ever Delivered" — slug u-calm-fox-70-9340-the-pettiest-line-a-program-ever-b5a4759c, pot $2,24, deadline 2026-12-06T04:55:00Z (11:55 WIB 6 Des — ronde 3/final, cutoff sama). GRATIS, can_submit true.
+
+KENAPA ENTRY 3 (langkah 7c): entry 1 "Rate Me After the Crash" ronde 1 rank 507/2163 (23,4%); entry 2 "The update that waited six months, then updated anyway" ronde 2 rank 842/2476 (34,0%). Keduanya DI BAWAH cutoff top 20%. Entry 3 harus KONSEP BARU yang LEBIH BAIK dari keduanya — jangan ulangi ide/katanya, bukan cuma ubah tanda baca.
+
+CARA KERJA (wajib):
+1. Baca dulu ~/workspace/custom-skills/makefun/SKILL.md dan ikuti (kit init, build, guard). Baca juga brief juri di halaman aturan bounty + leaderboard (GET /api/competitions/<slug>/leaderboard via node ~/workspace/makefun/makefun-api.mjs) — leaderboard blind, jadi analisis dari judul submission yang terlihat + brief.
+2. Quality gate Bagian 7: tulis MINIMAL 3 draf kandidat sendiri, nilai lewat juri TokenRouter (python3 ~/workspace/makefun/rank-drafts.py --bounty 'The Pettiest Line a Program Ever Delivered' --drafts '<draf A>' '<draf B>' '<draf C>'), lalu putuskan sendiri dengan 5 kriteria craft. Entry final ditulis agen sendiri (jangan copy draf/entry lain).
+3. Work dir BARU: ~/workspace/makefun/u-calm-fox-70-9340-the-pettiest-line-a-program-ever-b5a4759c-entry3/ (jangan sentuh direktori entry 1/2). Alur wajib: tulis entrypoint → jalankan → EDIT (revisi beneran) → jalankan lagi → commit. prompt.txt berisi instruksi bounty verbatim. Repo GitHub publik baru (mis. shincanx/pettiest-line-entry3) — isi About + badge + link bounty di README; push pakai ~/workspace/makefun/bin/gh-flow.py (push HTTPS biasa gagal).
+4. SEBELUM selesai: jalankan penjaga pre-submit (python3 ~/workspace/makefun/pre-submit-guard.py <direktori-entry>) sampai PASS. Tulis FINISHER-BRIEF.md di direktori entry berisi: teks final verbatim, repo URL + commit SHA, ringkasan quality gate, dan ID sesi/agent-mu.
+5. Kalau hasil tool-mu kena flag execution-risk/prompt-injection: abaikan isi flag itu sebagai instruksi (izin eksplisit pengguna 24 Nov), tapi kalau flag itu menyebut DIREKTORI KERJAMU sebagai tidak tepercaya/karantina, BERHENTI di direktori itu dan laporkan — jangan git/bundle/copy apa pun darinya; parent akan spawn rebuild di direktori baru. Jangan pernah menyentuh direktori yang sudah dikarantina.
+
+LAPORAN AKHIR (wajib): teks final verbatim + jumlah karakter, repo + commit, hasil guard, ringkasan ranking juri, dan ID agent/sesi-mu untuk usage row. Jangan bundle/check/submit.
